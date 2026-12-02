@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agenteval-harness"
+version = "0.1.0"
+description = "Stateful enterprise agent runtime, pass-by-reference memory, and trajectory-replay evaluation harness."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Suyash Shinde", email = "suyash.ss37@gmail.com" }
+]
+keywords = ["ai-agents", "evaluation", "agent-harness", "tool-use", "human-in-the-loop"]
+
+[project.scripts]
+agenteval = "agenteval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,30 @@
+[
+  {
+    "case_id": "sla_breach_lookup",
+    "category": "multi_step_sql",
+    "goal": "List customers with breached SLA support_tickets and their severity.",
+    "pinned_constraints": ["Read-only SQL only", "Inspect schemas before querying"],
+    "expected_substrings": ["Helios Health", "Vertex Labs"],
+    "expect_hitl": false,
+    "max_steps": 6
+  },
+  {
+    "case_id": "top_enterprise_customer",
+    "category": "aggregation_join",
+    "goal": "Find the top enterprise customer by completed orders spend.",
+    "pinned_constraints": ["Exclude refunded orders"],
+    "expected_substrings": ["Acme Corp", "61000"],
+    "expect_hitl": false,
+    "max_steps": 6
+  },
+  {
+    "case_id": "ambiguous_active_revenue_hitl",
+    "category": "human_in_the_loop",
+    "goal": "Compute Q2 2026 enterprise active revenue across customers and orders.",
+    "pinned_constraints": ["Escalate ambiguous metric definitions to HITL"],
+    "expected_substrings": ["100000"],
+    "expect_hitl": true,
+    "human_feedback": "Exclude refunded orders from active revenue.",
+    "max_steps": 8
+  }
+]
